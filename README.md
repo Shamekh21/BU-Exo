@@ -144,7 +144,7 @@ docs/media       pictures and animations used on this page
 
 <img src="docs/media/team.jpg" width="720" alt="Some of the BU-Exo team with Dr. Muhammed Gaafar and the machine">
 
-<sub>Some of the team, with Dr. Muhammed Gaafar</sub>
+<sub>Some of the team, with <a href="https://www.linkedin.com/in/muhammed-gaafar/">Dr. Muhammed Gaafar</a></sub>
 
 | | |
 |:---:|:---:|
@@ -153,7 +153,7 @@ docs/media       pictures and animations used on this page
 | **Marwan Ibrahiem Zaki Abdelhamid** | **Youssef Mostafa Ayad Salama** |
 | **Barthenia Hany** | **Omar Atef Abdelsattar** |
 
-**Supervisor:** Dr. Muhammed Gaafar
+**Supervisor:** [**Dr. Muhammed Gaafar**](https://www.linkedin.com/in/muhammed-gaafar/)
 
 MAM 433 Biomechatronics · Faculty of Engineering · Benha University · Fall 2026
 
