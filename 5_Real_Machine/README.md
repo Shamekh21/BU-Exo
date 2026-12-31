@@ -4,6 +4,10 @@
 
 > **Safety:** run it empty, on its stand. Nobody wears it. Keep one hand on the emergency button.
 
+<a href="BU-Exo_Machine_3D.stl"><img src="../docs/media/turn_3d.webp" width="100%" alt="Open the 3D model of the machine"></a>
+
+The model was rebuilt from pictures of the machine, so its sizes are estimates.
+
 ## Wiring
 
 <img src="../docs/media/wiring_build.webp" width="100%" alt="The wiring built up one step at a time">
