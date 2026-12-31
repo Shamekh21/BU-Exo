@@ -1,8 +1,8 @@
 # Website
 
-<a href="https://shamekh21.github.io/BU-Exo/"><img src="../docs/media/card_website.webp" width="60%" alt="Open the live website"></a>
+<a href="https://shamekh21.github.io/BU-Exo/?v=3"><img src="../docs/media/card_website.webp" width="60%" alt="Open the live website"></a>
 
-The easiest way in is the [live website](https://shamekh21.github.io/BU-Exo/). This folder is the same website for use without internet.
+The easiest way in is the [live website](https://shamekh21.github.io/BU-Exo/?v=3). This folder is the same website for use without internet.
 
 | Double-click | What opens |
 |---|---|
