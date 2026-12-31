@@ -1,0 +1,11 @@
+Shank upright, Al 7075-T6, 100 kg user, OpenSim gait (subject01 scaled)
+Source: Ansys Mechanical 2024 R1, Static Structural with the cuff force as a time table
+        (PASTE_force_X_vs_time.txt, 50 substeps over 1.235 s), 0.4 mm fillet mesh, 41,558 nodes.
+Peak von Mises over the stride: 60.4 MPa at t = 0.593 s (48 % gait, late stance)
+Peak total deformation over the stride: 0.763 mm (same instant)
+Static safety factor at the peak (yield 503 MPa): 8.3
+Signed bending stress range at the fillet: -60.4 to +42.0 MPa
+Amplitude 51.2 MPa, mean -9.2 MPa
+Modified Goodman fatigue safety factor (Se = 159 MPa at 5e8 cycles, Su = 572 MPa): 2.96
+Design life: 2000 strides/day x 365 x 5 years = 3.65e6 cycles (below the 5e8-cycle fatigue strength level)
+Check: the independent Python FEA (gmsh + scikit-fem) gives a peak 3 % lower (88.8 vs 91.7 MPa at 575 N).

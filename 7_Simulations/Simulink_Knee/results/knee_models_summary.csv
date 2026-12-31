@@ -1,0 +1,4 @@
+model,tracking_rms_deg,detection_ms,lock_hold_range_deg,max_diff_vs_A1_deg,max_diff_before_fault_deg
+simulink,0.3653,30.0,0.8380,0.7625,0.0000
+simscape,0.3792,30.0,0.8366,1.1066,1.1066
+plain-code mirror,0.3652,30.0,0.8380,0.7625,0.0000

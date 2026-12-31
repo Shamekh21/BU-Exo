@@ -1,0 +1,8 @@
+item,value
+muscle_effort_noexo,1.9359
+muscle_effort_exo,1.15
+muscle_effort_reduction_percent,40.6
+peak_exo_torque_hip_flexion_r_Nm,40.9
+peak_exo_torque_knee_angle_r_Nm,42.0
+peak_exo_torque_hip_flexion_l_Nm,35.8
+peak_exo_torque_knee_angle_l_Nm,54.5

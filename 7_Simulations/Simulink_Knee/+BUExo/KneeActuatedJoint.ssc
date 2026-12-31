@@ -1,0 +1,48 @@
+component KneeActuatedJoint
+% Knee Actuated Joint (BU-Exo)
+% Exoskeleton knee drive between the shank node R and the thigh/ground node C.
+% It applies the motor torque tau minus the gait load d, joint damping b and
+% the mechanical end stops qMin..qMax (stiffness Ks, damping Bs), and outputs
+% the knee angle q and speed w. The shank inertia J is the Inertia block on R.
+% Same equations as MATLAB/A1_Exo_Knee_Control_Sim.m.
+  nodes
+    R = foundation.mechanical.rotational.rotational; % R:left
+    C = foundation.mechanical.rotational.rotational; % C:right
+  end
+  inputs
+    tau = {0, 'N*m'};   % tau:left
+    dload = {0, 'N*m'}; % dload:left
+  end
+  outputs
+    q = {0, 'rad'};     % q:right
+    wout = {0, 'rad/s'};% wout:right
+  end
+  parameters
+    b    = {0.8,   'N*m*s/rad'};  % Joint damping
+    qMin = {-1.9199, 'rad'};      % Flexion end stop
+    qMax = {0.0349, 'rad'};       % Extension end stop
+    Ks   = {5000,  'N*m/rad'};    % End-stop stiffness
+    Bs   = {60,    'N*m*s/rad'};  % End-stop damping
+    q0   = {0,     'rad'};        % Initial knee angle
+  end
+  variables
+    t   = {0, 'N*m'};
+    w   = {0, 'rad/s'};
+    phi = {value = {0, 'rad'}, priority = priority.high};
+  end
+  branches
+    t : R.t -> C.t;
+  end
+  equations
+    let
+      qa = phi + q0;
+      ts = if qa < qMin, -Ks*(qa - qMin) - Bs*w elseif qa > qMax, -Ks*(qa - qMax) - Bs*w else {0,'N*m'} end;
+    in
+      w == R.w - C.w;
+      phi.der == w;
+      t == -(tau - dload - b*w + ts);   % torque delivered to the shank node
+      q == qa;
+      wout == w;
+    end
+  end
+end
