@@ -1,12 +1,12 @@
-<a href="https://shamekh21.github.io/BU-Exo/"><img src="docs/media/hero.webp" width="100%" alt="BU-Exo: a skeleton walking, without and with the exoskeleton. Faculty of Engineering, Benha University"></a>
+<a href="https://shamekh21.github.io/BU-Exo/?v=3"><img src="docs/media/hero.webp" width="100%" alt="BU-Exo: a skeleton walking, without and with the exoskeleton. Faculty of Engineering, Benha University"></a>
 
 BU-Exo is a powered exoskeleton for the hips and knees. We started from the recording of one human step, worked out what every joint needs, checked that the metal survives it, rehearsed on a digital twin, then made a full-size machine follow that step.
 
 <p align="center">
-<a href="https://shamekh21.github.io/BU-Exo/"><img src="docs/media/card_website.webp" width="49%" alt="Open the live website"></a>
+<a href="https://shamekh21.github.io/BU-Exo/?v=3"><img src="docs/media/card_website.webp" width="49%" alt="Open the live website"></a>
 <a href="https://shamekh21.github.io/BU-Exo/film.html"><img src="docs/media/card_film.webp" width="49%" alt="Watch the film"></a>
-<a href="2_Report/BU-Exo_Report.pdf"><img src="docs/media/card_report.webp" width="49%" alt="Read the full report"></a>
-<a href="1_Presentation/BU-Exo_Presentation.pdf"><img src="docs/media/card_presentation.webp" width="49%" alt="See the presentation"></a>
+<a href="https://shamekh21.github.io/BU-Exo/2_Report/BU-Exo_Report.pdf"><img src="docs/media/card_report.webp" width="49%" alt="Read the full report"></a>
+<a href="https://shamekh21.github.io/BU-Exo/1_Presentation/BU-Exo_Presentation.pdf"><img src="docs/media/card_presentation.webp" width="49%" alt="See the presentation"></a>
 </p>
 
 <img src="docs/media/stats.webp" width="100%" alt="12 of 12 set angles reached, 0.6 degrees walking error, 5.5 times before the metal yields, 40.6 percent less muscle effort in simulation">
@@ -36,6 +36,10 @@ A recorded walk goes through OpenSim, which gives the angle, moment and power of
 <img src="docs/media/assembly.webp" width="100%" alt="The exoskeleton coming together around the leg">
 
 One motor and one encoder sit at each hip and each knee. The design load is a 100 kg user with a safety factor of 1.5.
+
+<a href="5_Real_Machine/BU-Exo_Machine_3D.stl"><img src="docs/media/turn_3d.webp" width="100%" alt="The 3D model of the machine turning. Open it and drag it with your mouse"></a>
+
+The model was rebuilt from pictures of the machine, so its sizes are estimates.
 
 ## Will the metal hold?
 
@@ -88,7 +92,7 @@ Before it walks, every joint proves that it can go to an angle and stay there.
 
 ## Meet Khatwa
 
-<a href="https://shamekh21.github.io/BU-Exo/"><img src="docs/media/khatwa.webp" width="100%" alt="Khatwa, the assistant robot on the website"></a>
+<a href="https://shamekh21.github.io/BU-Exo/?v=3"><img src="docs/media/khatwa.webp" width="100%" alt="Khatwa, the assistant robot on the website"></a>
 
 *Khatwa* (خطوة) means *step*. She lives on the website, explains the machine and answers in Arabic and English.
 
@@ -111,7 +115,7 @@ The angles come from the encoders on the machine.
 
 ## Try it
 
-The [live website](https://shamekh21.github.io/BU-Exo/) needs no installation. To work offline, download the repository and open `4_Website/OPEN_WEBSITE.bat` in Windows.
+The [live website](https://shamekh21.github.io/BU-Exo/?v=3) needs no installation. To work offline, download the repository and open `4_Website/OPEN_WEBSITE.bat` in Windows.
 
 | Folder | What is inside |
 |---|---|
