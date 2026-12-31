@@ -1,142 +1,126 @@
-<div align="center">
+<a href="https://shamekh21.github.io/BU-Exo/"><img src="docs/media/hero.webp" width="100%" alt="BU-Exo: a skeleton walking, without and with the exoskeleton. Faculty of Engineering, Benha University"></a>
 
-# BU-Exo
+BU-Exo is a powered exoskeleton for the hips and knees. We started from the recording of one human step, worked out what every joint needs, checked that the metal survives it, rehearsed on a digital twin, then made a full-size machine follow that step.
 
-### A lower-limb exoskeleton, from human gait data to a machine that walks
+<p align="center">
+<a href="https://shamekh21.github.io/BU-Exo/"><img src="docs/media/card_website.webp" width="49%" alt="Open the live website"></a>
+<a href="https://shamekh21.github.io/BU-Exo/film.html"><img src="docs/media/card_film.webp" width="49%" alt="Watch the film"></a>
+<a href="2_Report/BU-Exo_Report.pdf"><img src="docs/media/card_report.webp" width="49%" alt="Read the full report"></a>
+<a href="1_Presentation/BU-Exo_Presentation.pdf"><img src="docs/media/card_presentation.webp" width="49%" alt="See the presentation"></a>
+</p>
 
-**Biomechanics · Musculoskeletal simulation · FEA · Embedded control · Digital twin**
+<img src="docs/media/stats.webp" width="100%" alt="12 of 12 set angles reached, 0.6 degrees walking error, 5.5 times before the metal yields, 40.6 percent less muscle effort in simulation">
 
-[**Open the live website**](https://shamekh21.github.io/BU-Exo/) · [**Watch the film**](https://shamekh21.github.io/BU-Exo/film.html) · [Presentation](1_Presentation/BU-Exo_Presentation.pdf) · [Full report](2_Report/BU-Exo_Report.pdf) · [Results](#results) · [Run it](#run-it-yourself)
+## It walks
 
-<img src="docs/media/hero_real_vs_twin.gif" width="720" alt="The real machine walking next to its digital twin">
+<img src="docs/media/real_vs_twin.webp" width="100%" alt="The real machine and its digital twin moving together">
 
-*Left: the real machine. Right: its digital twin in the browser, recorded during the same walk.*
+The real machine is on the left and its digital twin is beside it. The same control code runs in both.
 
-</div>
+<img src="docs/media/walk_result.webp" width="100%" alt="Asked and measured angles of both hips and both knees during 20 seconds of walking">
 
----
+You can redraw this chart from the [raw measurements](5_Real_Machine/Real_Results).
 
-## The story of one step
+## How one step becomes a machine
 
-<div align="center">
+<img src="docs/media/pipeline.webp" width="100%" alt="Six stages: record one human step, check it by hand, build the leg and load it, teach it when to stop, rehearse on the digital twin, walk">
 
-[<img src="docs/media/film_play.jpg" width="720" alt="Play the BU-Exo film">](https://shamekh21.github.io/BU-Exo/film.html)
+## One step, 92 muscles
 
-*The film: from one human stride to a machine that walks. 2 min 51 s, with sound. [Watch it](https://shamekh21.github.io/BU-Exo/film.html) or [download it](docs/film/BU-Exo_Film.mp4).*
+<img src="docs/media/gait.webp" width="100%" alt="A skeleton walking with its muscles glowing, beside the hip and knee angles">
 
-</div>
+A recorded walk goes through OpenSim, which gives the angle, moment and power of every joint. We then wrote our own equations for the swinging leg. For the knee moment they agree with OpenSim at **r = 0.993**.
 
-## Why
+## A second skeleton
 
-More than 15 million people live with a spinal cord injury (WHO, 2021). A wheelchair gives back the distance, but long hours of sitting still harm the skin, the bones and the heart. BU-Exo asks one question: **can a step be built?**
+<img src="docs/media/assembly.webp" width="100%" alt="The exoskeleton coming together around the leg">
 
-This repository holds the whole answer, from the biomechanics of a single human stride to four motors following it on a full-size machine.
+One motor and one encoder sit at each hip and each knee. The design load is a 100 kg user with a safety factor of 1.5.
 
-## How it works
+## Will the metal hold?
 
-```mermaid
-flowchart LR
-  A[Recorded human gait] --> B[OpenSim<br/>scaling, IK, inverse dynamics]
-  B --> C[Design loads<br/>100 kg user, safety factor 1.5]
-  C --> D[CAD and Ansys FEA]
-  B --> E[Joint angle targets]
-  E --> F[Control code<br/>Arduino Mega, 100 Hz]
-  F --> G[Real machine<br/>4 motors, 4 encoders]
-  F --> H[Digital twin<br/>in the browser]
-  F --> I[CoppeliaSim<br/>physics]
-```
+<img src="docs/media/ansys.webp" width="100%" alt="Three Ansys results: 91.7 MPa highest stress, 1.16 mm furthest movement, 60.4 MPa through one stride">
 
-The same control logic drives all three: the real machine, the browser twin and the physics simulation.
+This is the shank link, the part that carries the knee load, in Ansys 2024 R1. A second solver written in Python came within 3 % of the peak stress. The [Ansys files](7_Simulations/Ansys_FEA) are here.
 
-## Results
+## What if a sensor dies?
 
-| What | Result | How it was obtained |
+<img src="docs/media/simulink.webp" width="100%" alt="The Simulink knee model: the encoder freezes at 2.2 seconds and the safety monitor locks the knee">
+
+In the Simulink model the knee sensor freezes in the middle of a step. The safety monitor notices within **30 ms** and locks the knee.
+
+<img src="docs/media/safe_stop.webp" width="100%" alt="A sensor is unplugged on the web page and the machine in CoppeliaSim stops">
+
+The whole machine passes the same test in CoppeliaSim, with weight and gravity. Unplug one sensor on the web page and all four motors switch off.
+
+## Less work for the muscles
+
+<img src="docs/media/effort.webp" width="100%" alt="Muscle effort during one stride, without and with motors">
+
+OpenSim Moco solved the same step twice, without and with motors at the hips and knees. Total muscle effort fell by **40.6 %**. The motors in this study are ideal and the weight of the device is not included.
+
+## The machine
+
+<img src="docs/media/machine_walk.webp" width="100%" alt="Close view of the real machine moving its knees">
+
+| | |
+|---|---|
+| **Brain** | Arduino Mega 2560, correcting the motors 100 times a second |
+| **Muscles** | Four DC gearmotors, each with its own Cytron MD10-POT driver |
+| **Senses** | Four encoders, one on each hip and knee |
+| **Power** | 12 V, 30 A supply, with a fuse for every driver |
+| **Control** | A web page in Chrome or Edge, connected by USB |
+| **Stopping** | A STOP button on screen, an emergency button, and an automatic stop when a sensor goes silent |
+
+<img src="docs/media/wiring_build.webp" width="100%" alt="The wiring built up one step at a time, from the board to the emergency button">
+
+The [firmware, wiring drawings and measurements](5_Real_Machine) are in one folder.
+
+## The first walk was not good enough
+
+<img src="docs/media/correction.webp" width="100%" alt="The left knee, 5.1 degrees off target on the first walk and 0.4 degrees after the correction">
+
+On its first walk the left knee was **5.1°** off target. We read the recording, found that the motor gave its full starting push at every change of direction, and rewrote that part of the control code. Eighteen minutes later the same knee was **0.4°** off.
+
+<img src="docs/media/angle_result.webp" width="100%" alt="Twelve set angles on the real machine, asked and measured">
+
+Before it walks, every joint proves that it can go to an angle and stay there.
+
+## Meet Khatwa
+
+<a href="https://shamekh21.github.io/BU-Exo/"><img src="docs/media/khatwa.webp" width="100%" alt="Khatwa, the assistant robot on the website"></a>
+
+*Khatwa* (خطوة) means *step*. She lives on the website, explains the machine and answers in Arabic and English.
+
+## All the numbers
+
+| What | Result | Where it comes from |
 |---|---|---|
-| Set angles reached on the real machine | **12 of 12**, average error **0.5°** | encoders on the machine, 24 Dec 2026 |
-| Both legs walking, Gentle gait, 20 s | **0.6° RMS**, largest 2.6° | encoders on the machine |
-| Both legs walking, Full step | **0.9°** average, largest 5.4° | encoders on the machine, 26 Dec 2026 |
-| Own two-link knee model against OpenSim | **r = 0.993** | swing-phase knee moment |
-| Peak stress in the shank link | **91.7 MPa**, safety factor **5.5** on yield | Ansys static structural |
-| Muscle effort with motor assistance | **−40.6 %** | OpenSim Moco, ideal motors, device weight not included |
-| Software tests on the simulated machine | **130 of 130** | automated tests before the hardware runs |
+| Set angles reached | **12 of 12**, 0.5° off on average, 1.3° at most | Real machine, 24 Dec 2026 |
+| Both legs walking, slowest gait, 20 s | **0.6° RMS**, 2.6° at most | Real machine, 24 Dec 2026 |
+| Both legs walking, full step | **0.9°** on average, 5.4° at most | Real machine, 26 Dec 2026, read from the page |
+| Knee moment, our equations against OpenSim | **r = 0.993** | Swing phase of one step |
+| Stress in the shank link | **91.7 MPa**, 5.5 times below yield | Ansys, static load |
+| Fatigue of the shank link | **3.0** safety factor for 3.65 million strides | Ansys, load of a recorded walk |
+| Muscle effort | **−40.6 %** | OpenSim Moco, ideal motors, no device weight |
+| Software tests | **130 of 130** | Simulated machine |
 
-## Inside the project
+The angles come from the encoders on the machine.
 
-### 1. One stride, 92 muscles
+**What we have not done:** nobody has worn BU-Exo. It was tested on its stand. The automatic stop after an unplugged sensor was tested in simulation only. This is a student project for education and research, not a medical device.
 
-<img src="docs/media/gait_muscles.gif" width="640" align="center" alt="Skeleton walking with 92 muscles coloured by activation">
+## Try it
 
-A recorded stride runs through OpenSim (Gait2392): scaling, inverse kinematics and inverse dynamics. This gives the angle, moment and power of every joint. Our own MATLAB two-link model of the swinging leg checks the knee result independently.
+The [live website](https://shamekh21.github.io/BU-Exo/) needs no installation. To work offline, download the repository and open `4_Website/OPEN_WEBSITE.bat` in Windows.
 
-### 2. A second skeleton
-
-<img src="docs/media/exo_assembly.gif" width="640" alt="The exoskeleton assembling around the leg">
-
-Motors at the hips and knees, encoders on every joint, and mechanical stops that limit the travel even if the software fails.
-
-| Structure under load | Knee control in Simulink and Simscape |
-|:---:|:---:|
-| <img src="docs/media/ansys_stress.png" width="420"> | <img src="docs/media/simulink_knee.png" width="420"> |
-| Shank link, von Mises stress, Ansys 2024 R1 | The same controller in two independent models |
-
-### 3. The real machine
-
-<img src="docs/media/real_machine.gif" width="340" align="right" alt="The real machine moving both knees">
-
-- **Controller:** Arduino Mega 2560, control loop at 100 Hz
-- **Actuators:** four DC gearmotors through four Cytron MD10-POT drivers
-- **Feedback:** four incremental encoders, quadrature read by interrupts
-- **Power:** 12 V, 30 A regulated supply, one fuse per driver
-- **Interface:** the web page talks to the board directly over USB (Web Serial)
-- **Safety:** STOP on screen, emergency button, and an automatic stop when a sensor goes silent
-
-Wiring pictures are in [`5_Real_Machine/Wiring`](5_Real_Machine/Wiring), the firmware is in [`5_Real_Machine/Arduino_Code`](5_Real_Machine/Arduino_Code) and the raw measurements are in [`5_Real_Machine/Real_Results`](5_Real_Machine/Real_Results).
-
-<br clear="right">
-
-### 4. A world where it can fail safely
-
-<img src="docs/media/coppeliasim_safe_stop.gif" width="720" alt="A sensor is unplugged in CoppeliaSim and the machine stops itself">
-
-The machine also lives in CoppeliaSim with mass and gravity, driven by the same web page. Unplug a knee sensor and all four motors switch off by themselves.
-
-### 5. Khatwa, the assistant
-
-<img src="docs/media/khatwa.gif" width="640" alt="Khatwa, the assistant on the website">
-
-*Khatwa* (خطوة) means *step*. She explains the machine and guides you through each start, in Arabic and English. Her prepared answers work without internet.
-
-## Run it yourself
-
-**Website, no installation:** open the [live version](https://shamekh21.github.io/BU-Exo/), or download the repository and double-click `4_Website/OPEN_WEBSITE.bat`. Use Chrome or Edge.
-
-| Goal | What you need | Start with |
-|---|---|---|
-| Machine walking in CoppeliaSim | CoppeliaSim Edu 4.10 | `6_CoppeliaSim/OPEN_WALK_SCENE.bat` |
-| CoppeliaSim driven by the website | the above and Python 3.12 | `6_CoppeliaSim/OPEN_WITH_WEBSITE.bat` |
-| Gait analysis figures | MATLAB | `7_Simulations/MATLAB/RUN_ALL.m` |
-| Knee control model | Simulink, Simscape | `7_Simulations/Simulink_Knee/run_knee_models.m` |
-| OpenSim pipeline | OpenSim 4.x | `7_Simulations/OpenSim_Gait2392/RUN_OPENSIM_PIPELINE.bat` |
-| Muscle effort study | OpenSim Moco | `7_Simulations/OpenSim_Moco/RUN_MOCO.bat` |
-
-## Repository map
-
-```text
-1_Presentation   final presentation (PDF)
-2_Report         full project report (PDF)
-4_Website        the website, control page and digital twin (offline)
-5_Real_Machine   firmware, wiring and measured results
-6_CoppeliaSim    physics scene and the bridge to the website
-7_Simulations    OpenSim, Moco, MATLAB, Simulink, Ansys, CAD
-docs/media       pictures and animations used on this page
-```
-
-## Limits, stated plainly
-
-- The machine was tested on its stand. **Nobody has worn it.**
-- The stop after an unplugged sensor was tested in simulation, not on the real machine.
-- The muscle-effort result is a simulation with ideal motors.
-- For education and research only. This is not a medical device.
+| Folder | What is inside |
+|---|---|
+| [1_Presentation](1_Presentation) | The final presentation |
+| [2_Report](2_Report) | The full report |
+| [4_Website](4_Website) | The website, control page and digital twin, ready to run offline |
+| [5_Real_Machine](5_Real_Machine) | Firmware, wiring and every recorded walk |
+| [6_CoppeliaSim](6_CoppeliaSim) | The machine with weight and gravity |
+| [7_Simulations](7_Simulations) | OpenSim, Moco, MATLAB, Simulink, Ansys and CAD |
 
 ## Team
 
